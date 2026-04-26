@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, jsonify
-from knowledge_base import run_diagnosis, get_symptom_groups, SYMPTOMS, BOW_RULES
+from .knowledge_base import run_diagnosis, get_symptom_groups, SYMPTOMS, BOW_RULES
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder='../templates')
 
 @app.route("/")
 def index():
@@ -18,7 +18,6 @@ def diagnose():
     
     results = run_diagnosis(selected)
     
-    # Sertakan nama gejala yang dipilih
     selected_names = {k: SYMPTOMS[k] for k in selected if k in SYMPTOMS}
     
     return jsonify({
